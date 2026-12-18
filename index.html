@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>AIROX STORE</title>
+<style>
+:root{--bg:#090b14;--panel:#121727;--line:#29334c;--text:#f5f7ff;--muted:#9ca8c4;--blue:#65a7ff;--purple:#9b75ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263b69 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);border-bottom:1px solid #ffffff13;background:#080b14d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.logo{font-weight:950;letter-spacing:2px;font-size:20px}.logo span{color:var(--blue)}nav{display:flex;gap:22px}nav a{color:#c5cce0;text-decoration:none;font-size:14px}nav a:hover{color:white}
+main{max-width:1180px;margin:auto;padding:45px 22px 80px}.hero{text-align:center;padding:72px 18px 55px;position:relative;overflow:hidden;border:1px solid #ffffff12;border-radius:28px;background:linear-gradient(120deg,#10182bdf,#101020d9),radial-gradient(circle at 50% 0,#4168b6,transparent 65%);box-shadow:0 25px 80px #0006}
+.kicker{color:#9bc4ff;text-transform:uppercase;letter-spacing:4px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(38px,7vw,76px);line-height:1;margin:17px 0 14px;letter-spacing:-3px}.hero h1 span{background:linear-gradient(90deg,#fff,#80baff,#b49aff);-webkit-background-clip:text;color:transparent}.hero p{color:#aeb9d2;max-width:570px;margin:0 auto 28px;line-height:1.7}.pill{display:inline-block;padding:11px 18px;border-radius:30px;background:#ffffff10;border:1px solid #ffffff20;color:#dce8ff;font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:42px 0 18px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.category{min-height:210px;text-align:left;border:1px solid var(--line);border-radius:20px;padding:25px;background:linear-gradient(135deg,#1b2945,#121729 70%);color:white;cursor:pointer;position:relative;overflow:hidden;transition:.2s}.category:hover{transform:translateY(-4px);border-color:#6daaff}.category:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-45px;top:-60px;background:radial-gradient(circle,#5d8fff55,transparent 68%)}.category .symbol{font-size:38px}.category h3{font-size:22px;margin:15px 0 7px;position:relative;z-index:1}.category p{color:#aeb9d2;margin:0;font-size:13px;position:relative;z-index:1}.arrow{position:absolute;right:24px;bottom:22px;font-size:23px;color:#9cc6ff}
+.view{display:none}.view.active{display:block}.back{background:none;border:1px solid var(--line);color:#dce7ff;padding:10px 15px;border-radius:10px;cursor:pointer;margin-bottom:24px}.tools{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}.tools input,.tools select{background:#11182a;color:white;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.tools input{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.product{border:1px solid var(--line);background:linear-gradient(160deg,#17213a,#101522);border-radius:17px;overflow:hidden}.art{height:145px;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle at 50% 55%,#527cc955,transparent 60%),linear-gradient(135deg,#202e4d,#121729)}.product-body{padding:16px}.product h3{margin:0 0 7px;font-size:16px}.product p{margin:0 0 14px;color:var(--muted);font-size:12px;min-height:32px;line-height:1.5}.price{font-weight:800;color:#a8ceff;margin-bottom:13px}.buy{width:100%;border:0;border-radius:10px;padding:11px;background:linear-gradient(90deg,#397fe0,#7656ce);color:white;font-weight:750;cursor:pointer}.buy:hover{filter:brightness(1.12)}
+.notice{margin-top:24px;padding:15px 17px;border:1px solid #b78a3d55;background:#b78a3d12;color:#d8c59f;border-radius:12px;font-size:12px;line-height:1.6}.empty{color:var(--muted);padding:30px;text-align:center}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;place-items:center;padding:20px}.modal.show{display:grid}.dialog{max-width:420px;width:100%;background:#151d30;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 25px 80px #0009}.dialog h3{margin-top:0}.dialog p{color:#b6c0d6;line-height:1.6;font-size:14px}.dialog button{margin-top:8px}
+footer{text-align:center;color:#77839f;border-top:1px solid #ffffff12;padding:25px;font-size:12px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}.flake{position:absolute;top:-12px;color:#dcecff;opacity:.55;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh) translateX(25px)}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header{height:62px}nav{gap:12px}nav a{font-size:12px}.hero{padding:55px 15px}.categories{grid-template-columns:1fr}.category{min-height:175px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:115px;font-size:48px}.product-body{padding:12px}.product h3{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header><div class="logo">AIROX <span>STORE</span></div><nav><a href="#" onclick="home();return false">Início</a><a href="#categorias" onclick="home()">Categorias</a></nav></header>
+<main>
+<section id="homeView" class="view active">
+<div class="hero"><div class="kicker">Sua central gamer</div><h1>AIROX <span>STORE</span></h1><p>Explore nosso catálogo inspirado no universo Blox Fruits. Escolha uma categoria e confira os itens disponíveis.</p><span class="pill">✦ CATÁLOGO • EXPERIÊNCIA GAMER ✦</span></div>
+<div class="section-head" id="categorias"><div><h2>Explore as categorias</h2><p>Escolha por onde deseja começar.</p></div></div>
+<div class="categories">
+<button class="category" onclick="openView('frutas')"><div class="symbol">🍇</div><h3>Frutas Blox Fruits</h3><p>Confira a vitrine de frutas do catálogo.</p><span class="arrow">↗</span></button>
+<button class="category" onclick="openView('contas')"><div class="symbol">⚔️</div><h3>Contas Blox Fruits</h3><p>Veja a seção informativa de contas.</p><span class="arrow">↗</span></button>
+</div>
+</section>
+<section id="frutasView" class="view">
+<button class="back" onclick="home()">← Voltar ao início</button><div class="section-head"><div><h2>Frutas Blox Fruits</h2><p>Vitrine demonstrativa de produtos.</p></div></div>
+<div class="tools"><input id="fruitSearch" placeholder="Buscar fruta..." oninput="filterProducts()"><select id="sort" onchange="filterProducts()"><option value="default">Ordenar catálogo</option><option value="az">Nome: A–Z</option></select></div>
+<div class="grid" id="fruitGrid"></div>
+</section>
+<section id="contasView" class="view">
+<button class="back" onclick="home()">← Voltar ao início</button><div class="section-head"><div><h2>Contas Blox Fruits</h2><p>Área informativa do catálogo.</p></div></div>
+<div class="grid" id="accountGrid"></div>
+<div class="notice">A compra, venda ou transferência de contas pode contrariar as regras da plataforma ou do jogo. Verifique os termos oficiais antes de qualquer negociação. Esta página não realiza transações.</div>
+</section>
+</main>
+<footer>AIROX STORE • Projeto independente de fã. Não afiliado à Roblox ou aos criadores de Blox Fruits.</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><h3 id="modalTitle">Detalhes</h3><p id="modalText">Este catálogo é uma demonstração visual.</p><button class="buy" onclick="closeModal()">Entendi</button></div></div>
+<script>
+const fruits=[['Rocket','🚀','Fruta de exemplo para demonstração.'],['Spin','🌀','Fruta de exemplo para demonstração.'],['Flame','🔥','Fruta de exemplo para demonstração.'],['Ice','❄️','Fruta de exemplo para demonstração.'],['Light','✨','Fruta de exemplo para demonstração.'],['Magma','🌋','Fruta de exemplo para demonstração.'],['Buddha','🟡','Fruta de exemplo para demonstração.'],['Portal','🌀','Fruta de exemplo para demonstração.'],['Dragon','🐉','Fruta de exemplo para demonstração.']];
+const accounts=[['Catálogo de contas','🎮','Área ilustrativa. Não representa uma oferta real.'],['Informações','📋','Consulte as regras oficiais do jogo e da plataforma.']];
+function card(item,type){return `<article class="product"><div class="art">${item[1]}</div><div class="product-body"><h3>${item[0]}</h3><p>${item[2]}</p><div class="price">Consulte informações</div><button class="buy" onclick="details('${item[0].replace(/'/g,"")}','${type}')">Ver detalhes</button></div></article>`}
+function render(){document.getElementById('fruitGrid').innerHTML=fruits.map(x=>card(x,'fruta')).join('');document.getElementById('accountGrid').innerHTML=accounts.map(x=>card(x,'conta')).join('')}
+function openView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(v+'View').classList.add('active');window.scrollTo(0,0)}
+function home(){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('homeView').classList.add('active');window.scrollTo(0,0)}
+function details(name,type){document.getElementById('modalTitle').textContent=name;document.getElementById('modalText').textContent=type==='conta'?'Esta seção é apenas informativa. Não faça pagamentos nem compartilhe dados pessoais. Verifique as regras oficiais antes de qualquer negociação.':'Este é um item demonstrativo do catálogo. Não há venda ou pagamento ativo neste site.';document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function filterProducts(){let q=document.getElementById('fruitSearch').value.toLowerCase(),arr=fruits.filter(x=>x[0].toLowerCase().includes(q));if(document.getElementById('sort').value==='az')arr.sort((a,b)=>a[0].localeCompare(b[0]));document.getElementById('fruitGrid').innerHTML=arr.length?arr.map(x=>card(x,'fruta')).join():'<div class="empty">Nenhuma fruta encontrada.</div>'}
+render();for(let i=0;i<32;i++){let f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(8+Math.random()*10)+'px';document.getElementById('snow').appendChild(f)}
+</script>
+</body>
+</html>
